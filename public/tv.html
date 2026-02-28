@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beer Pong TV</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/tv.css" />
+</head>
+<body>
+  <main class="page tv-layout">
+    <header class="tv-header card">
+      <div>
+        <h1>Beer Pong Live</h1>
+        <p class="muted">Fullscreen read-only scoreboard</p>
+      </div>
+      <div class="connection">
+        <span id="conn-dot" class="status-dot disconnected"></span>
+        <span id="conn-text">Offline</span>
+      </div>
+    </header>
+
+    <section id="empty-state" class="card empty-state">
+      <h2>No active game</h2>
+      <p class="muted">Queue up teams on the control page and press Start Game.</p>
+    </section>
+
+    <section id="game-area" class="game-area hidden">
+      <div class="score-row card">
+        <div>
+          <h2 id="team-a-name">Team A</h2>
+          <p class="muted">Cups Remaining</p>
+          <p id="score-a" class="score">10</p>
+        </div>
+        <div class="turn-box">
+          <p class="muted">Turn</p>
+          <p id="turn-indicator" class="turn-indicator">Team A</p>
+        </div>
+        <div class="align-right">
+          <h2 id="team-b-name">Team B</h2>
+          <p class="muted">Cups Remaining</p>
+          <p id="score-b" class="score">10</p>
+        </div>
+      </div>
+
+      <div class="table-wrap card">
+        <div class="table-surface">
+          <div class="side-label side-a">A</div>
+          <div class="side-label side-b">B</div>
+          <div id="cups-side-a" class="cups side-a-cups"></div>
+          <div id="cups-side-b" class="cups side-b-cups"></div>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <section class="card">
+          <h3>Event Feed</h3>
+          <ul id="event-feed" class="feed-list"></ul>
+        </section>
+        <section class="card">
+          <h3>On Deck</h3>
+          <ul id="on-deck" class="feed-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/tv.js"></script>
+</body>
+</html>

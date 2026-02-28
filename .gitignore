@@ -1,0 +1,7 @@
+node_modules/
+data/
+npm-debug.log*
+server.log
+server.err.log
+vision/.venv/
+vision/__pycache__/

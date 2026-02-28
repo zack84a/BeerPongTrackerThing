@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beer Pong Control</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/control.css" />
+</head>
+<body>
+  <main class="page control-layout">
+    <header class="card topbar">
+      <div>
+        <h1>Beer Pong Control</h1>
+        <p class="muted">Queue, start games, cup edits, and vision confirmations</p>
+      </div>
+      <div>
+        <span id="conn-dot" class="status-dot disconnected"></span>
+        <span id="conn-text">Offline</span>
+      </div>
+    </header>
+
+    <section class="card actions">
+      <button id="start-game" class="btn-accent">Start Game</button>
+      <button id="end-game" class="btn-danger">End Game</button>
+      <button id="undo-event">Undo Last Event</button>
+      <label>
+        Re-rack:
+        <select id="rerack-preset">
+          <option value="full10">Full 10</option>
+          <option value="sixPack">Six Pack</option>
+          <option value="line4">Line 4</option>
+        </select>
+      </label>
+      <button id="rerack-btn">Apply Re-rack</button>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Game</h2>
+        <div id="game-summary" class="summary muted">No active game</div>
+        <div class="turn-switch">
+          <span>Turn:</span>
+          <button id="turn-a">Team A</button>
+          <button id="turn-b">Team B</button>
+        </div>
+        <div class="cups-editor">
+          <div>
+            <h3 id="label-a">Team A</h3>
+            <div id="cup-grid-a" class="cup-grid"></div>
+          </div>
+          <div>
+            <h3 id="label-b">Team B</h3>
+            <div id="cup-grid-b" class="cup-grid"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Queue</h2>
+        <div class="row">
+          <select id="queue-team"></select>
+          <button id="queue-add">Add Team</button>
+        </div>
+        <ul id="queue-list" class="list"></ul>
+      </article>
+
+      <article class="card">
+        <h2>Vision Suggestions</h2>
+        <p class="muted">POST to <code>/api/vision/map</code> from OpenCV service.</p>
+        <ul id="suggestions" class="list"></ul>
+      </article>
+
+      <article class="card">
+        <h2>Vision Setup</h2>
+        <div class="vision-status">
+          <div><span class="muted">Agent:</span> <strong id="vision-agent-id">not connected</strong></div>
+          <div><span class="muted">Status:</span> <strong id="vision-online">offline</strong></div>
+          <div><span class="muted">Camera:</span> <strong id="vision-camera">-</strong></div>
+          <div><span class="muted">FPS:</span> <strong id="vision-fps">-</strong></div>
+          <div><span class="muted">Heartbeat:</span> <strong id="vision-heartbeat">never</strong></div>
+          <div><span class="muted">Last map:</span> <strong id="vision-last-map">none</strong></div>
+          <div><span class="muted">Calibration:</span> <code id="vision-calibration">-</code></div>
+          <div><span class="muted">Message:</span> <span id="vision-message">-</span></div>
+        </div>
+        <div class="row">
+          <button id="vision-refresh">Refresh Vision Status</button>
+          <button id="vision-test-suggestion">Send Demo Suggestion</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Players + Teams</h2>
+        <div class="form-grid">
+          <input id="new-player-name" type="text" placeholder="New player name" />
+          <button id="new-player-btn">Add Player</button>
+          <input id="new-team-name" type="text" placeholder="New team name" />
+          <button id="new-team-btn">Add Team</button>
+        </div>
+        <div class="assign-grid">
+          <select id="assign-team"></select>
+          <select id="assign-players" multiple size="6"></select>
+          <button id="assign-save">Save Team Players</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/control.js"></script>
+</body>
+</html>

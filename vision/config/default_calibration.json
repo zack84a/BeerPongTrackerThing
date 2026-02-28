@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "warp": {
+    "width": 1200,
+    "height": 600
+  },
+  "corners": [
+    [0.0, 0.0],
+    [1.0, 0.0],
+    [1.0, 1.0],
+    [0.0, 1.0]
+  ],
+  "cup_radius": 22,
+  "side_adjustments": {
+    "A": { "dx": 0.0, "dy": 0.0, "scale": 1.0 },
+    "B": { "dx": 0.0, "dy": 0.0, "scale": 1.0 }
+  }
+}

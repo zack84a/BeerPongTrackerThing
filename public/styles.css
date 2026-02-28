@@ -1,0 +1,109 @@
+:root {
+  --bg: #0d1b2a;
+  --panel: #14273d;
+  --panel-2: #1d3652;
+  --text: #f4f7fb;
+  --muted: #9bb2c8;
+  --accent: #ffb703;
+  --danger: #e63946;
+  --good: #57cc99;
+  --line: #2f4c67;
+  --team-a: #d1495b;
+  --team-b: #0077b6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, #1d3557 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #2a4f6e 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.card {
+  background: linear-gradient(165deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+.connected {
+  background: var(--good);
+}
+
+.disconnected {
+  background: var(--danger);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: #2d4f77;
+  color: var(--text);
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background: #ff9f1c;
+  color: #17202a;
+  font-weight: 700;
+}
+
+.btn-danger {
+  background: #c1121f;
+}
+
+.btn-good {
+  background: #1b8a5a;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
